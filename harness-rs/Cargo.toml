@@ -1,0 +1,10 @@
+[package]
+name = "harness-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# The reviewed v0.5.1 source unpacked under vendor/, not a fresh download.
+threshold-ml-dsa = { path = "../vendor/tmldsa-rs/threshold-ml-dsa-0.5.1" }
+rand = "0.8"

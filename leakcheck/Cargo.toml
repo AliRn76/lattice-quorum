@@ -1,0 +1,19 @@
+[package]
+name = "leakcheck"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# Two versions of the same crate, both from reviewed source under vendor/:
+# v0.4.0 has the hyperball sampler bug (rejection sampling effectively off),
+# v0.5.1 has the fix.
+tml04 = { package = "threshold-ml-dsa", path = "../vendor/tmldsa-rs/threshold-ml-dsa-0.4.0" }
+# v0.4.1 differs from v0.4.0 only in the sampler fix (src/fvec.rs); its key
+# sharing is still the old, broken one. It separates the two v0.4.0 bugs.
+tml041 = { package = "threshold-ml-dsa", path = "../vendor/tmldsa-rs/threshold-ml-dsa-0.4.1" }
+tml05 = { package = "threshold-ml-dsa", path = "../vendor/tmldsa-rs/threshold-ml-dsa-0.5.1" }
+# Standard single-signer ML-DSA, for key generation and the control run.
+dilithium-rs = { version = "0.2.0", default-features = false }
+sha3 = "0.10"
+rand = "0.8"

@@ -1,0 +1,16 @@
+# Editor and OS files
+/.idea/
+.DS_Store
+
+# Go binaries
+/harness/harness
+/harness/leakdump-bin
+
+# Rust build artifacts
+/harness-rs/target/
+/leakcheck/target/
+
+# Generated signature cases and local test dumps
+/harness/out/
+/harness-rs/out-rs/
+dump/
